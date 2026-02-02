@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="fireworksCanvas"></canvas>
+    <div id="floating-messages"></div>
+
+    <audio id="backsound" loop>
+    <source src="HER_-_Best_Part_CeeNaija.com_.mp3" type="audio/mpeg">
+</audio>
+
+    <div id="tampilan-awal">
+        <div class="kado-wrapper">
+            <h1 class="bounce">Klik Kadonya Sayang! 🎁</h1>
+            <div id="kado" onclick="bukaKejutan()">🎁</div>
+        </div>
+    </div>
+
+    <div id="konten-utama" class="hidden">
+        <img src="ayy 1 (1).jpg" class="polaroid p1" alt="Foto 1">
+        <img src="ayy 1 (2).jpeg" class="polaroid p2" alt="Foto 2">
+        <img src="ayy 1 (1).jpg" class="polaroid p3" alt="Foto 3">
+
+        <div class="glass-card">
+            <h2 id="typing-title"></h2>
+            <div class="content-text">
+                <p id="typing-body"></p>
+            </div>
+            <p class="signature">— from ur boyfriend ❤️</p>
+            <button onclick="location.reload()" class="btn-ulang">Mulai Lagi</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

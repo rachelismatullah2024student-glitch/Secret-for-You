@@ -1,0 +1,136 @@
+body {
+    background: #0a0a0a;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#fireworksCanvas {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+}
+
+/* Kotak Kaca (Glassmorphism) */
+.glass-card {
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 77, 121, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 77, 121, 0.2);
+    animation: fadeIn 2s ease-in;
+}
+
+#typing-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: #ff4d79;
+    margin-bottom: 10px;
+}
+
+.content-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    font-weight: 300;
+    margin-bottom: 20px;
+    min-height: 100px;
+}
+
+.signature { font-style: italic; font-size: 0.8rem; opacity: 0.8; }
+
+/* Foto Polaroid Tersebar */
+.polaroid {
+    position: absolute;
+    width: 150px;
+    background: white;
+    padding: 8px 8px 25px 8px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    z-index: 5;
+    transition: 0.3s;
+}
+
+.p1 { top: 10%; left: 10%; transform: rotate(-15deg); }
+.p2 { bottom: 15%; left: 15%; transform: rotate(10deg); }
+.p3 { top: 15%; right: 10%; transform: rotate(12deg); }
+
+.polaroid:hover { transform: scale(1.1) rotate(0deg); z-index: 20; }
+
+/* Teks Romantis di Petasan */
+.romantis-pop {
+    position: absolute;
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-shadow: 0 0 10px #ff4d79;
+    pointer-events: none;
+    animation: fly 2s forwards;
+    z-index: 100;
+}
+
+@keyframes fly {
+    0% { opacity: 0; transform: translateY(0); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-100px); }
+}
+
+.btn-ulang {
+    margin-top: 15px;
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.7rem;
+}
+
+.hidden { display: none; }
+#kado { font-size: 80px; cursor: pointer; }
+
+/* Pastikan canvas tidak menghalangi klik di awal */
+#fireworksCanvas {
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    z-index: 1;
+    pointer-events: none; /* Tambahkan ini agar klik tembus ke kado */
+}
+
+#floating-messages {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 100;
+    pointer-events: none; /* Agar pesan melayang tidak menghalangi klik */
+}
+
+#tampilan-awal {
+    position: relative;
+    z-index: 999; /* Sangat tinggi agar selalu di depan */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#kado { 
+    font-size: 100px; 
+    cursor: pointer; 
+    display: inline-block;
+    transition: transform 0.3s;
+    user-select: none;
+}
+
+#kado:hover {
+    transform: scale(1.2);
+}
